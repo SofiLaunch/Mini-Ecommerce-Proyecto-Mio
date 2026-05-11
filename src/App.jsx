@@ -54,6 +54,10 @@ function App() {
     setCarrito([...carrito, producto]);
   };
 
+  const eliminarUltimo = () => {
+    setCarrito(carrito.slice(0, -1));
+  };
+
   return (
     <div>
       <Navbar />
@@ -70,7 +74,7 @@ function App() {
             productos={productosIniciales}
             agregarAlCarrito={agregarAlCarrito}
           />
-          <Cart carrito={carrito} />
+          <Cart carrito={carrito} eliminarUltimo={eliminarUltimo} />
         </div>
       </div>
     </div>
